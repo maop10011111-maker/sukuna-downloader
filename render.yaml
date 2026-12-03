@@ -1,0 +1,24 @@
+# Render Blueprint compatible with Render's actual Free plan (Web Service).
+# Note: Render does NOT offer a free tier for Background Workers (`type: worker`),
+# which require a paid instance. On Render's Free Web Service plan (512 MB RAM),
+# bot.py binds $PORT for health checks alongside polling, and the instance will
+# sleep after 15 minutes of inbound HTTP inactivity. See README.md for 24/7 options.
+
+services:
+  - type: web
+    name: sukuna-downloader
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: MAX_CONCURRENT_DOWNLOADS
+        value: "2"
+      - key: MAX_FILE_SIZE_MB
+        value: "49"
+      - key: DOWNLOAD_TIMEOUT_SECONDS
+        value: "300"
+      - key: LOG_LEVEL
+        value: INFO

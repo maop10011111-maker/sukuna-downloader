@@ -1,0 +1,10 @@
+services:
+  sukuna-downloader:
+    build: .
+    container_name: sukuna-downloader
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    volumes:
+      - ./downloads:/app/downloads
